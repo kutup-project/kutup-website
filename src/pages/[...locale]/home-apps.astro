@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro'
+import Section from '../../components/Section.astro'
+import Screenshot from '../../components/Screenshot.astro'
+import Button from '../../components/Button.astro'
+import { LINKS } from '../../consts'
+import { HOME_SHOTS } from '../../data/apps'
+import { fill, getStaticLocalePaths, localeFromParam, localePath } from '../../i18n/config'
+import { getDict } from '../../i18n'
+
+export function getStaticPaths() {
+  return getStaticLocalePaths()
+}
+
+const locale = localeFromParam(Astro.params.locale)
+const t = getDict(locale)
+const h = t.homeApps
+---
+
+<Base locale={locale} title={h.meta.title} description={h.meta.description}>
+  <section class="bg-glacier border-b border-border">
+    <div class="mx-auto max-w-3xl px-6 py-16 text-center sm:py-24">
+      <p class="text-sm font-semibold uppercase tracking-widest text-ice">{h.hero.eyebrow}</p>
+      <h1 class="mt-3 text-balance text-4xl font-bold tracking-tight text-fg sm:text-5xl">{h.hero.title}</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-pretty text-lg text-muted">{h.hero.sub}</p>
+      <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 text-xs font-medium text-amber">
+        {h.hero.badge}
+      </p>
+    </div>
+  </section>
+
+  <!-- Kutup or Kutup Home -->
+  <Section class="!py-14">
+    <h2 class="text-center text-2xl font-bold text-fg">{h.compare.title}</h2>
+    <div class="mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-2">
+      <a href={localePath(locale, '/features')} class="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-ice/50">
+        <p class="text-lg font-semibold text-fg">{h.compare.kutup.title}</p>
+        <p class="mt-2 text-pretty text-sm text-muted">{h.compare.kutup.body}</p>
+      </a>
+      <div class="rounded-2xl border border-ice/40 bg-surface p-6">
+        <p class="text-lg font-semibold text-fg">{h.compare.home.title}</p>
+        <p class="mt-2 text-pretty text-sm text-muted">{h.compare.home.body}</p>
+      </div>
+    </div>
+  </Section>
+
+  {
+    h.apps.map((app, i) => {
+      const shot = HOME_SHOTS[app.id]
+      return (
+        <Section id={app.id} class={i % 2 === 0 ? 'border-y border-border bg-surface' : ''}>
+          <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+            <div class={`min-w-0 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+              <p class="text-sm font-semibold uppercase tracking-widest text-ice">Kutup Home {app.name}</p>
+              <h2 class="mt-2 text-3xl font-bold tracking-tight text-fg">{app.title}</h2>
+              <ul class="mt-5 space-y-3">
+                {app.points.map((p) => (
+                  <li class="flex gap-3 text-pretty text-muted">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ice" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class={`min-w-0 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+              {shot?.shot ? (
+                <Screenshot name={shot.shot} alt={app.alt} width={shot.width} height={shot.height} />
+              ) : (
+                <pre class="overflow-x-auto rounded-xl border border-border bg-ink p-5 text-sm leading-relaxed text-muted"><code>{`curl https://crawl.home.example/v2/scrape \\
+  -H 'Authorization: Bearer $KEY' \\
+  -d '{"url": "https://example.com", "formats": ["markdown"]}'
+
+{ "success": true,
+  "data": { "markdown": "# Example Domain\\n\\nThis domain is for use in …" } }`}</code></pre>
+              )}
+            </div>
+          </div>
+        </Section>
+      )
+    })
+  }
+
+  <Section>
+    <div class="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-border bg-surface p-6">
+        <h3 class="text-lg font-semibold text-fg">{h.common.title}</h3>
+        <ul class="mt-4 space-y-3">
+          {h.common.points.map((p) => (
+            <li class="flex gap-3 text-pretty text-sm text-muted">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ice" />
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="rich mt-4 text-sm text-muted" set:html={fill(h.common.proxy, { koru: LINKS.koru })} />
+      </div>
+      <div class="rounded-2xl border border-amber/40 bg-surface p-6">
+        <h3 class="text-lg font-semibold text-fg">{h.status.title}</h3>
+        <p class="mt-4 text-pretty text-sm text-muted">{h.status.body}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={LINKS.inference} variant="secondary" external>{t.home.family.inference.cta}</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+</Base>

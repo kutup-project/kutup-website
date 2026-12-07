@@ -6,14 +6,16 @@
 const en = {
   site: {
     tagline:
-      'End-to-end encrypted, self-hosted Drive and federated Chat — with real-time collaboration.',
+      'An end-to-end encrypted suite you run yourself: Drive, Office, Chat, Mail, Calendar, Photos, Pass and more.',
     description:
-      'Kutup is a privacy-first file storage, collaboration, and messaging platform you run on your own hardware. Protected content is encrypted on your device before it reaches a server.',
+      'Kutup is a privacy-first, self-hosted suite: files, documents, chat and meetings, mail, calendar, contacts, photos, maps and passwords. Protected content is encrypted on your device before it reaches a server.',
   },
 
   nav: {
-    features: 'Features',
-    download: 'Download',
+    features: 'Apps',
+    homeApps: 'Kutup Home',
+    inference: 'Inference',
+    download: 'Get Kutup',
     selfHost: 'Self-host',
     instances: 'Instances',
     docs: 'Docs',
@@ -27,8 +29,9 @@ const en = {
 
   footer: {
     blurb:
-      'End-to-end encrypted, self-hosted Drive and federated Chat — with real-time collaboration. Protected content stays ciphertext on the server.',
-    product: 'Product',
+      'An end-to-end encrypted suite you run yourself. Protected content stays ciphertext on the server.',
+    product: 'Kutup',
+    family: 'More from Kutup',
     resources: 'Resources',
     documentation: 'Documentation',
     releases: 'Releases',
@@ -41,71 +44,89 @@ const en = {
       'The Kutup name and three-diamond logo are brand assets, not granted by the AGPL. Brand inquiries: <a href="mailto:{email}">{email}</a>.',
   },
 
+  // One entry per app, in the order of APPS (src/data/apps.ts).
+  apps: {
+    drive: { name: 'Drive', line: 'Files and folders the server can’t read, with versions, links and shares.' },
+    office: { name: 'Office', line: 'Notes, documents, spreadsheets, slides and whiteboards, edited together live.' },
+    chat: { name: 'Chat', line: 'Signal-protocol messages between Kutup servers, with media and voice notes.' },
+    meetings: { name: 'Meetings', line: 'Encrypted 1:1 calls and meeting links guests can join without an account.' },
+    mail: { name: 'Mail', line: 'OpenPGP mail between Kutup users, and to anyone else through your own domain.' },
+    calendar: { name: 'Calendar', line: 'Events, invitations and shared calendars, with titles and places encrypted.' },
+    contacts: { name: 'Contacts', line: 'One encrypted address book for every app, with groups and vCard.' },
+    photos: { name: 'Photos', line: 'Timeline, albums and a map of your photos, with EXIF and places encrypted.' },
+    maps: { name: 'Maps', line: 'Lists of places you keep and edit together, saved as encrypted files.' },
+    pass: { name: 'Pass', line: 'KeePass vaults in your Drive: TOTP, security report and an SSH agent.' },
+  },
+
   home: {
     hero: {
       badge: 'End-to-end encrypted · self-hosted · federated',
       // html: accent span around the highlighted phrase
-      title: 'Your private <span class="text-ice">workspace</span>',
-      sub: 'Files, collaborative documents, and federated messages in one responsive web app. Protected content is encrypted on your device before it reaches your server.',
+      title: 'Your private <span class="text-ice">workspace</span>, on your own server',
+      sub: 'Drive, Office, Chat and meetings, Mail, Calendar, Contacts, Photos, Maps and Pass: one suite with one account. Protected content is encrypted on your device before it reaches your server.',
       ctaSelfHost: 'Self-host Kutup',
-      ctaDownload: 'Download apps',
-      screenshotAlt: 'Kutup Drive interface',
+      ctaDownload: 'Explore the apps',
+      screenshotAlt: 'Kutup Drive with folders, documents and photos',
     },
     pillars: [
       {
         title: 'Zero-knowledge server',
-        body: 'Keys are derived in your browser from your password and recovery phrase. The server stores ciphertext it can never read.',
+        body: 'Keys live on your devices. The server stores ciphertext it can never read: file names and folder trees included.',
       },
       {
         title: 'Collaboration, still encrypted',
-        body: 'Real-time editing without giving up E2EE — the relay routes opaque, signed frames and never sees content.',
+        body: 'Notes, office files and whiteboards sync live between people. The relay routes opaque, signed frames and never sees content.',
       },
       {
         title: 'Yours to run & federate',
-        body: 'One Docker Compose stack. Share folders and exchange messages across Kutup servers without either backend seeing protected plaintext.',
+        body: 'One Docker Compose stack. Share folders, chat and mail across Kutup servers without either backend seeing protected plaintext.',
       },
     ],
+    suite: {
+      eyebrow: 'The suite',
+      title: 'Ten apps, one encrypted account',
+      subtitle: 'Every app shares one sign-in, one storage pool and one set of keys. Open any of them from the app switcher.',
+    },
     highlights: {
       eyebrow: 'What’s inside',
-      title: 'One encrypted workspace for everything',
-      subtitle:
-        'Files, messages, notes, code, spreadsheets, slides, and whiteboards — one responsive web app with light, dark, and system themes.',
-      cta: 'Explore all features',
+      title: 'Everyday apps, end-to-end encrypted',
+      subtitle: 'One responsive web app for desktop and phone, with light and dark themes.',
+      cta: 'See every app in detail',
       items: [
         {
           title: 'Files the server can’t read',
-          alt: 'Kutup Drive — file browser with folders, uploads, and storage quota',
-          body: 'Nested folders, drag-and-drop uploads, share links, and per-user permissions. Filenames and folder structure are encrypted too.',
+          alt: 'Kutup Drive: folders, documents and photos',
+          body: 'Folders, drag-and-drop and resumable uploads, video that streams, version history and a trash. Names and the folder tree are encrypted too. Share with people on any Kutup server, or with a link.',
         },
         {
-          title: 'Live notes & code',
-          alt: 'Notes editor — CodeMirror with version-history sidebar',
-          body: 'CodeMirror 6 + Yjs for Markdown and 20+ code languages, with live multi-user cursors. Every edit reaches the server as ciphertext.',
+          title: 'Office files, fully in the browser',
+          alt: 'A spreadsheet open in Kutup Office',
+          body: 'Word, Excel and PowerPoint files open in OnlyOffice running entirely in your browser, with live co-editing. No document server ever sees them.',
         },
         {
-          title: 'Office docs, fully client-side',
-          alt: 'Spreadsheet editor with conditional formatting',
-          body: '.docx, .xlsx, and .pptx open in OnlyOffice running entirely in your browser. Live presence, formulas, charts — never decrypted server-side.',
+          title: 'Chat on the Signal protocol',
+          alt: 'A Kutup Chat conversation with replies, reactions and a photo',
+          body: 'Messages between Kutup servers on libsignal with post-quantum key exchange. Replies, reactions, voice notes, polls, live location and disappearing messages. History comes back after you lose a browser.',
         },
         {
-          title: 'Whiteboards',
-          alt: 'Excalidraw whiteboard',
-          body: 'Excalidraw canvases with live sync — wrapped in the same encrypted envelope as everything else.',
+          title: 'Mail that stays encrypted',
+          alt: 'Kutup Mail inbox with an encrypted conversation open',
+          body: 'OpenPGP between Kutup users, by default. Filters, labels, snooze, scheduled and undo send, custom domains and shared mailboxes. Remote images load through a proxy.',
         },
         {
-          title: 'Version history on every file',
-          alt: 'Version history sidebar',
-          body: 'Every save is a snapshot. Scroll back and restore from the History sidebar in any editor.',
+          title: 'A calendar that keeps your plans private',
+          alt: 'Kutup Calendar week view with events',
+          body: 'Day, week, month and agenda views, recurring events, reminders and invitations. Titles, places and guest lists are encrypted. Add a meeting link to any event.',
         },
         {
-          title: 'You own your keys',
-          alt: 'Settings — devices and presence color',
-          body: 'Per-device keys you can revoke, editable Chat installation labels, a 24-word recovery phrase, and optional 2FA.',
+          title: 'Photos, with places and dates kept private',
+          alt: 'Kutup Photos timeline',
+          body: 'A timeline, albums, favourites, a map of where you took them, and a locked hidden album. HEIC, RAW and live photos. Photos are Drive files, so EXIF and locations are encrypted too.',
         },
         {
-          title: 'Federated Chat that recovers',
-          alt: 'Kutup Messages conversation list and encrypted chat thread',
-          body: 'Direct and private-group messages, replies, reactions, edits, disappearing content, and lazy encrypted media. Continuous account-local backup restores protected history after browser loss.',
+          title: 'Passwords in a KeePass vault',
+          alt: 'Kutup Pass vault with entries and a TOTP code',
+          body: 'Vaults are KDBX 4 files in your Drive that still open in KeePassXC. TOTP codes, offline editing, a security report, imports from other managers and an SSH agent in the CLI.',
         },
       ],
     },
@@ -125,11 +146,30 @@ const en = {
       },
       browserB: {
         title: 'Browser B',
-        body: 'Verify, decrypt, and apply. Per-file keys derive from the collection master key.',
+        body: 'Verify, decrypt, and apply. Per-file keys are wrapped by the folder’s keys.',
       },
       // html: contains the docs link
       docsNote:
         'Full key hierarchy, login flow, federation model, and wire spec live in the <a href="{docs}" target="_blank" rel="noopener noreferrer">documentation ↗</a>.',
+    },
+    family: {
+      eyebrow: 'More from Kutup',
+      title: 'For your home lab and your GPUs',
+      home: {
+        badge: 'Under development',
+        title: 'Kutup Home',
+        body: 'Simple self-hosted apps for a home server: Drive for plain folders, Books, AI Chat and an AI Gateway, all behind one sign-in. No end-to-end encryption, so they are easy to run and to back up.',
+        cta: 'Meet Kutup Home',
+        alt: 'Kutup Home AI Chat answering with a local model',
+      },
+      inference: {
+        badge: 'inference.kutup.dev',
+        title: 'Kutup Inference',
+        body: 'Fast vLLM on AMD Radeon AI PRO R9700: native 4-bit kernels, speculative decoding and recipes measured on real cards, with MXFP4 and FP8 models we quantize and publish on Hugging Face. It runs the models behind Kutup Home AI Chat.',
+        cta: 'Visit Kutup Inference ↗',
+        models: 'Quantized models on Hugging Face ↗',
+        alt: 'The Kutup Inference website',
+      },
     },
     stack: {
       eyebrow: 'Built on',
@@ -149,94 +189,164 @@ const en = {
 
   features: {
     meta: {
-      title: 'Features',
+      title: 'Apps',
       description:
-        'Encrypted Drive, federated Chat, live collaboration, protected history recovery, and a fully E2EE CLI — everything Kutup does.',
+        'Drive, Office, Chat, meetings, Mail, Calendar, Contacts, Photos, Maps and Pass: what each Kutup app does and what stays encrypted.',
     },
     hero: {
-      eyebrow: 'Features',
+      eyebrow: 'Apps',
       title: 'Everything encrypted, nothing compromised',
-      sub: 'Kutup pairs client-side encryption with real-time collaboration and federated messaging. Here’s how each piece works.',
+      sub: 'Each app below runs in the same web app, with the same account and keys. Here is what each one does today, and what the server can and can’t see.',
     },
+    serverSees: 'What the server sees',
     sections: [
       {
+        id: 'drive',
         eyebrow: 'Drive',
         title: 'Files and folders the server can’t read',
         alt: 'Kutup Drive file browser',
         points: [
-          'Nested collections with drag-and-drop upload and a hard-baked encryption boundary.',
-          'Filenames, MIME types, and folder structure are all encrypted client-side.',
-          'Public share links and per-user folder shares with granular read / upload / delete permissions.',
-          'Stream upload via crypto_secretstream_xchacha20poly1305 keeps large files out of memory.',
-          'Storage backs onto SeaweedFS (S3-compatible).',
+          'Folders, drag-and-drop and resumable uploads, whole folders included. Video and audio stream with seeking.',
+          'Version history on every file, a trash with restore and 30-day retention.',
+          'Share with people on any Kutup server with roles, or with a link that can have a password.',
+          'Search with filters and keyboard shortcuts throughout.',
         ],
+        sees: 'Sizes, timing, your quota and who shares with whom. Never names, types or contents.',
       },
       {
-        eyebrow: 'Notes & code',
-        title: 'Real-time text editing with presence',
-        alt: 'CodeMirror notes editor',
+        id: 'office',
+        eyebrow: 'Office',
+        title: 'Notes, documents, sheets, slides, whiteboards',
+        alt: 'Spreadsheet in Kutup Office',
         points: [
-          'CodeMirror 6 + Yjs CRDT for Markdown, plain text, and 20+ code languages (Go, TS, Rust, Python, C/C++, Java, Shell, …).',
-          'Multi-user cursors and selection presence, with an awareness color each user picks.',
-          'Every edit is a Yjs binary update wrapped in an AEAD envelope — the server only ever sees opaque ciphertext.',
+          'Word, Excel and PowerPoint files open in OnlyOffice running entirely in your browser, with live co-editing and presence.',
+          'Markdown notes and code with live cursors: math, Mermaid diagrams, callouts and [[links]] between files.',
+          'Excalidraw whiteboards that sync live.',
+          'Every file keeps its versions: open History in any editor and restore.',
         ],
+        sees: 'Opaque, signed frames to relay. Every edit is encrypted before it leaves the browser.',
       },
       {
-        eyebrow: 'Office documents',
-        title: '.docx, .xlsx, .pptx — encrypted, in the browser',
-        alt: 'OnlyOffice spreadsheet editor',
+        id: 'chat',
+        eyebrow: 'Chat',
+        title: 'Signal-protocol messages between servers',
+        alt: 'Kutup Chat conversation',
         points: [
-          'OnlyOffice runs entirely client-side using the CryptPad pattern; document state is never decrypted server-side.',
-          'Live cell-selection presence shown as translucent colored ranges, with per-user colors and multi-tab differentiation.',
-          'Full conditional formatting, formulas, and charts.',
+          '1:1 chats and Note to Self on libsignal with post-quantum key exchange, between users on different Kutup servers.',
+          'Replies, reactions, edits, read receipts, typing, disappearing messages and private search on your device.',
+          'Photos, files, voice notes, polls, stickers, link previews, a place or live location.',
+          'An encrypted backup restores your history after you lose a browser.',
         ],
+        sees: 'Routing, timing and sizes. Delivery between contacts is sealed.',
       },
       {
-        eyebrow: 'Whiteboards',
-        title: 'Excalidraw canvases that sync live',
-        alt: 'Excalidraw whiteboard',
+        id: 'meetings',
+        eyebrow: 'Meetings',
+        title: 'Calls and meetings, encrypted in the browser',
+        alt: 'A Kutup meeting with participants',
         points: [
-          '.excalidraw files open in the embedded Excalidraw editor with cross-tab sync.',
-          'Last-write-wins reconciliation per element via versionNonce.',
-          'Same end-to-end-encrypted envelope as every other file type.',
+          '1:1 voice and video calls straight between browsers, set up through the encrypted chat.',
+          'Meeting links anyone can join, with or without an account: waiting room, co-hosts, mute, remove and lock.',
+          'Screen sharing, a people panel, and the chat beside the video.',
+          'Schedule a meeting from Calendar and the link goes in the event.',
         ],
+        sees: 'Room ids and anonymous participant tags. Media is encrypted frame by frame, so the meeting server can’t watch.',
       },
       {
-        eyebrow: 'Version history',
-        title: 'Snapshot and restore any file',
-        alt: 'Version history sidebar',
+        id: 'mail',
+        eyebrow: 'Mail',
+        title: 'Encrypted mail, with your own domain',
+        alt: 'Kutup Mail inbox',
         points: [
-          'Every save creates a versioned snapshot, browsable from the History sidebar in any editor.',
-          'Named “Save version” entries are kept forever; anonymous saves age out (30 days or 50 versions, whichever yields more).',
-          'The endpoint is file-type-agnostic — notes, office, and whiteboards all use the same plumbing.',
+          'OpenPGP between Kutup users by default; with outside users through WKD and Autocrypt key discovery.',
+          'Folders, labels, filters and Sieve rules, block and allow lists, snooze, scheduled and undo send.',
+          'Auto-reply, forwarding, custom domains, shared mailboxes and groups.',
+          'Remote images through a proxy; body search runs in your browser.',
         ],
+        sees: 'Subject, from, to and cc, like any mail server. Bodies and attachments are encrypted; mail from outside is encrypted as it arrives.',
       },
       {
-        eyebrow: 'Keys & devices',
+        id: 'calendar',
+        eyebrow: 'Calendar',
+        title: 'Plans only your guests can read',
+        alt: 'Kutup Calendar week view',
+        points: [
+          'Day, week, month and agenda views, time zones, a second zone and holidays.',
+          'Recurring events, reminders, .ics import and export, and calendar feeds.',
+          'Share calendars with roles, or as a public or busy/free link.',
+          'Invitations over Mail, and a meeting link on any event.',
+        ],
+        sees: 'Times, repeat rules and reminder settings. Titles, descriptions, places and guests are encrypted.',
+      },
+      {
+        id: 'contacts',
+        eyebrow: 'Contacts',
+        title: 'One address book for every app',
+        alt: 'Kutup Contacts',
+        points: [
+          'One encrypted address book that Mail, Chat and Drive all use.',
+          'Groups, and vCard import and export.',
+          'Pinned PGP keys, and “Save to contacts” from Chat, Mail and Drive.',
+        ],
+        sees: 'Names and email addresses, signed by your account. Everything else is sealed.',
+      },
+      {
+        id: 'photos',
+        eyebrow: 'Photos',
+        title: 'Your photos, your places, your eyes only',
+        alt: 'Kutup Photos timeline',
+        points: [
+          'A timeline, albums, favourites, an archive and a hidden album behind a lock.',
+          'A map of the places you took them, search, duplicates and large files.',
+          'HEIC, RAW and live photos, and simple edits.',
+          'Share albums with people or with a public link.',
+        ],
+        sees: 'Sizes and timing. Photos, EXIF data and locations are encrypted Drive files.',
+      },
+      {
+        id: 'maps',
+        eyebrow: 'Maps',
+        title: 'Lists of places, kept together',
+        alt: 'Kutup Maps with a list of places',
+        points: [
+          'Pin places into lists and edit them live with others.',
+          'KML and GPX import and export, and send a place to a chat.',
+          'Lists are encrypted files in your Drive.',
+        ],
+        sees: 'Nothing of your lists. Loading map tiles shows the area you view to the tile server, or only to your Kutup server if its proxy is on.',
+      },
+      {
+        id: 'pass',
+        eyebrow: 'Pass',
+        title: 'A password manager on KeePass',
+        alt: 'Kutup Pass vault',
+        points: [
+          'Vaults are KeePass (KDBX 4) files in your Drive and still open in KeePassXC.',
+          'TOTP codes, attachments, entry history, site icons and a password generator.',
+          'Offline editing that merges, a PIN and device lock, a security report and CSV imports.',
+          'An SSH agent for the keys in your vaults, in the CLI.',
+        ],
+        sees: 'An encrypted file in your Drive, nothing more.',
+      },
+      {
+        id: 'account',
+        eyebrow: 'Account',
         title: 'You hold the only keys',
-        alt: 'Settings — devices and presence color',
+        alt: 'Kutup Account security settings',
         points: [
-          'Per-device Ed25519 keypairs, each individually revocable.',
-          'A 24-word BIP39 recovery phrase that doubles as the second factor for account recovery — never sent to the server.',
-          'Optional TOTP 2FA, and a presence color that follows you across editors and tabs.',
+          'A 24-word recovery phrase that never leaves your device, and optional two-factor sign-in.',
+          'Devices and sessions you can revoke one by one, and a log of security events.',
+          'One storage pool for every app, with a page to free up space.',
+          'An admin area for users, invitations, federation, mail domains and limits.',
         ],
-      },
-      {
-        eyebrow: 'Messages',
-        title: 'Federated Direct and private-group Chat',
-        alt: 'Kutup Messages workspace',
-        points: [
-          'Direct conversations and Note to Self use libsignal; private groups use RFC 9420 OpenMLS.',
-          'Replies, reactions, edits, deletions, receipts, disappearing messages, local search, encrypted attachments, previews, and voice notes are supported.',
-          'Always-on account-local E2EE backup restores verified display history and eligible media after total browser loss without restoring protocol sessions or pending sends.',
-        ],
+        sees: 'Your account, sessions and usage. Unwrapped keys exist only on your devices.',
       },
     ],
     federation: {
       eyebrow: 'Federation',
       title: 'Share across servers without sharing trust',
       subtitle:
-        'Share Drive folders and exchange Chat messages across Kutup instances. Both backends route ciphertext; neither receives protected plaintext.',
+        'Share Drive folders, chat and send mail across Kutup instances. Both backends route ciphertext; neither receives protected plaintext.',
       // html: inline code
       body: 'Drive and Chat share one authenticated federation identity, peer policy, retry pipeline, and audit surface. Feature-specific encrypted payloads remain separate, and the encryption boundary doesn’t move when a second server is involved.',
     },
@@ -244,15 +354,15 @@ const en = {
       eyebrow: 'Command line',
       title: 'The same E2EE primitives, in your shell',
       subtitle:
-        'kutup is a Rust CLI for register, login, ls, upload, download, sync, share, versions, devices, and 2FA — all end-to-end encrypted. The server only ever sees ciphertext.',
-      install: 'Build from source (Rust ≥ 1.91)',
+        'kutup is a Rust CLI to register, sign in, list, upload, download, sync, share, manage versions, devices and two-factor sign-in, and run an SSH agent for your vaults. End to end encrypted; the server only sees ciphertext.',
+      install: 'Install (Linux and macOS)',
       installNote:
-        'No public binary release exists yet. Tagged CLI releases are configured for Linux x86-64/ARM64, macOS Intel/Apple Silicon, and Windows x86-64.',
+        'Installs the newest release from GitHub Releases and checks its SHA-256 first. Windows: install-cli.ps1 in PowerShell. Or build from source with Cargo.',
       workflows: 'Common workflows',
-      standoutTitle: 'The standout: > 2 GB uploads',
+      standoutTitle: 'Files bigger than your RAM',
       // html: inline code
       standoutBody:
-        'The browser File API wedges the tab at multi-GB sizes. The CLI streams chunked <code>crypto_secretstream</code> encryption (XChaCha20-Poly1305, 5 MB blocks) over a Rust reader, so it pushes arbitrarily large files — ISOs, raw video, datasets — at a constant ~5 MB of memory. File size is bounded by disk, not RAM.',
+        'The CLI seals files in 4 MiB blocks with a signed manifest, keeps only a few blocks in memory and resumes an interrupted upload where the server stopped. File size is bounded by disk, not RAM — ISOs, raw video, datasets.',
     },
     cta: {
       title: 'Ready to try it?',
@@ -262,47 +372,152 @@ const en = {
 
   download: {
     meta: {
-      title: 'Download',
+      title: 'Get Kutup',
       description:
-        'Use Kutup on the web or build the pre-release desktop shell and CLI from source. Native iOS and Android apps remain in development.',
+        'Use Kutup in any browser on your own server today. Native apps for phones are planned; the CLI is released.',
     },
     hero: {
-      eyebrow: 'Download',
-      title: 'Choose how you use Kutup',
-      sub: 'The responsive web app is the complete product surface today. Desktop and CLI source are available; dedicated native mobile apps are not release-ready.',
-      badge: 'Pre-production — no public binary release yet',
-    },
-    desktop: {
-      eyebrow: 'Desktop app',
-      titleKnown: 'Recommended for {os}',
-      titleUnknown: 'Download the desktop app',
-      body: 'The implemented Tauri 2 shell targets macOS, Windows, and Linux and stores session material in the OS keychain. Build it from source while signing, packaging, and first-release acceptance remain open.',
-      downloadFor: 'Download for {os}',
-      goToReleases: 'Go to Releases',
-      preRelease:
-        'Pre-release source build — no public desktop release exists yet. Office documents open in the web app, and current local builds are unsigned.',
-    },
-    mobile: {
-      eyebrow: 'Mobile',
-      title: 'iOS & Android',
-      body: 'Dedicated native iOS and Android apps are active work in progress in separate repositories. They are not ready for installation or production use; retained Tauri-mobile targets are experimental.',
-      cta: 'View development status ↗',
+      eyebrow: 'Get Kutup',
+      title: 'Use Kutup today, in any browser',
+      sub: 'The web app is the complete Kutup on desktop and phone: every app, every feature. Native apps come next.',
+      badge: 'Pre-release — no stable v1 yet',
     },
     web: {
-      eyebrow: 'Web',
-      title: 'Use it in the browser',
-      body: 'The complete responsive app — Drive, collaboration, Office editing, federated Chat, and automatic protected-history recovery — ships with every self-hosted instance.',
-      cta: 'Self-hosting guide',
+      eyebrow: 'Available now',
+      title: 'The web app',
+      body: 'Every app — Drive, Office, Chat and meetings, Mail, Calendar, Contacts, Photos, Maps, Pass — in one responsive web app that ships with every Kutup server. Add it to your phone’s home screen.',
+      cta: 'Self-host Kutup',
+      instances: 'Find a server',
+    },
+    mobile: {
+      eyebrow: 'Planned',
+      title: 'iOS & Android apps',
+      body: 'Each product gets its own native app: Kutup Drive, Chat, Photos and Mail first. They are planned, not yet built.',
+      apps: ['Kutup Drive', 'Kutup Chat', 'Kutup Photos', 'Kutup Mail'],
+    },
+    desktop: {
+      eyebrow: 'Later',
+      title: 'Desktop',
+      body: 'A desktop app comes after the phone apps. Until then the web app works in any modern browser, and the CLI syncs folders.',
     },
     cli: {
       eyebrow: 'Command line',
       title: 'Install the CLI',
       subtitle:
-        'End-to-end encrypted file operations from your shell — including multi-GB uploads the browser can’t handle.',
-      fromSource: 'Build from source (Rust ≥ 1.91)',
+        'End-to-end encrypted file operations from your shell — including uploads larger than the browser handles well.',
+      linux: 'Linux and macOS',
+      windows: 'Windows (PowerShell)',
+      fromSource: 'From source (Rust ≥ 1.91)',
       // html: contains the releases link
       binaryNote:
-        'No public binary exists yet. The configured release matrix will publish Linux x86-64/ARM64, macOS Intel/Apple Silicon, and Windows x86-64 builds to <a href="{releases}" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a> after the first reviewed tag.',
+        'The scripts install the newest release from <a href="{releases}" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a> and check its SHA-256 before installing; neither needs root. Builds exist for Linux x86-64/ARM64, macOS Intel and Apple Silicon, and Windows x86-64.',
+    },
+  },
+
+  homeApps: {
+    meta: {
+      title: 'Kutup Home',
+      description:
+        'Kutup Home: simple self-hosted apps for a home server — Drive, Books, AI Chat, AI Gateway, Account and Crawl — behind one sign-in. Under development.',
+    },
+    hero: {
+      eyebrow: 'Kutup Home',
+      title: 'Apps for your home server',
+      sub: 'The home editions of Kutup: plain, fast, easy-to-run apps for the things a home lab needs. They share one sign-in and the same look as Kutup, without end-to-end encryption, so your files stay plain files you can back up with anything.',
+      badge: 'Under development — not released yet',
+    },
+    compare: {
+      title: 'Kutup or Kutup Home?',
+      kutup: {
+        title: 'Kutup',
+        body: 'End-to-end encrypted. For data you share across servers, or keep on a server you don’t fully trust.',
+      },
+      home: {
+        title: 'Kutup Home',
+        body: 'Not encrypted end to end. For your own machine at home: plain folders, simple backups, local AI.',
+      },
+    },
+    common: {
+      title: 'Built the same way',
+      points: [
+        'Rust servers with SQLite and a static web app: one small binary per app.',
+        'One sign-in for every app through Kutup Home Account: passkeys, passphrase and TOTP.',
+        'English and Turkish, light and dark, phone and desktop.',
+      ],
+      // html: contains the koru link
+      proxy: 'They run behind <a href="{koru}" target="_blank" rel="noopener noreferrer">koru ↗</a>, an open-source web application firewall and reverse proxy.',
+    },
+    apps: [
+      {
+        id: 'account',
+        name: 'Account',
+        title: 'One sign-in for every home app',
+        alt: 'Kutup Home Account with the status of the home apps',
+        points: [
+          'Passkeys, or a passphrase with TOTP.',
+          'An OpenID Connect provider for the other apps, and a gate for apps without their own sign-in.',
+          'A start page with the status and uptime of every service.',
+        ],
+      },
+      {
+        id: 'drive',
+        name: 'Drive',
+        title: 'Kutup Drive’s interface on plain folders',
+        alt: 'Kutup Home Drive with folders and photos',
+        points: [
+          'Your files stay ordinary files in ordinary folders on disk.',
+          'Versions of every file, resumable uploads, trash, shares and links.',
+          'Photos and videos play in the browser; WebDAV for desktops and phones.',
+        ],
+      },
+      {
+        id: 'ai-chat',
+        name: 'AI Chat',
+        title: 'Chat with your own models',
+        alt: 'Kutup Home AI Chat answering a question',
+        points: [
+          'A chat app for any OpenAI-compatible server, such as Kutup Inference.',
+          'Web search and page reading as tools, with sources.',
+          'Conversations stay on your server.',
+        ],
+      },
+      {
+        id: 'ai-gateway',
+        name: 'AI Gateway',
+        title: 'One door to your models',
+        alt: 'Kutup Home AI Gateway with keys and usage',
+        points: [
+          'An OpenAI-compatible gateway with a key for each person or app.',
+          'Session slots with a fair queue, so a few GPUs serve a whole household.',
+          'A usage log and an admin page.',
+        ],
+      },
+      {
+        id: 'books',
+        name: 'Books',
+        title: 'Your library, in the browser',
+        alt: 'Kutup Home Books library',
+        points: [
+          'EPUB, PDF and CBZ, read in the browser.',
+          'OPDS for reader apps, and KOReader progress sync.',
+          'Categories from your folders, series, search and covers; metadata fixed in the files themselves.',
+        ],
+      },
+      {
+        id: 'crawl',
+        name: 'Crawl',
+        title: 'A web reader for AI tools',
+        alt: '',
+        points: [
+          'Scrape, search, map and crawl behind a Firecrawl-compatible API.',
+          'Pages to clean Markdown; PDFs to text.',
+          'A browser only when a page needs one.',
+        ],
+      },
+    ],
+    status: {
+      title: 'Not released yet',
+      body: 'Kutup Home is in active development and runs every day on its author’s home lab. Sources and install guides come with the first release.',
     },
   },
 

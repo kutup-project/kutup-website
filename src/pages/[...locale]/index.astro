@@ -5,6 +5,7 @@ import Button from '../../components/Button.astro'
 import Screenshot from '../../components/Screenshot.astro'
 import FeatureCard from '../../components/FeatureCard.astro'
 import { LINKS } from '../../consts'
+import { APPS, APP_ICONS } from '../../data/apps'
 import {
   fill,
   getStaticLocalePaths,
@@ -23,26 +24,22 @@ const t = getDict(locale)
 const pillarIcons = ['lock', 'bolt', 'globe'] as const
 
 // Screenshots zip with the translated highlight copy by index.
-const highlightImgs = [
-  '/screenshots/01-drive.png',
-  '/screenshots/02-notes-editor.png',
-  '/screenshots/03-xlsx.png',
-  '/screenshots/04-whiteboard.png',
-  '/screenshots/05-version-history.png',
-  '/screenshots/06-settings.png',
-  '/screenshots/07-chat.png',
-]
+const highlightShots = ['k-drive', 'k-sheet', 'k-chat', 'k-mail', 'k-calendar', 'k-photos', 'k-pass']
 
 const stack = [
   'Rust · Axum',
   'PostgreSQL 16',
   'React 18 · TypeScript · Vite',
-  'libsodium · XChaCha20-Poly1305',
+  'Rust → WebAssembly crypto',
+  'XChaCha20-Poly1305 · Ed25519 · OPAQUE',
+  'libsignal (PQXDH)',
+  'OpenPGP',
   'Yjs CRDT',
   'OnlyOffice',
   'Excalidraw',
-  'libsignal · OpenMLS',
-  'Tauri 2',
+  'KeePass KDBX 4',
+  'LiveKit · WebRTC',
+  'Stalwart',
   'SeaweedFS',
   'Docker Compose',
 ]
@@ -51,6 +48,9 @@ const acknowledgements = [
   { name: 'OnlyOffice', href: 'https://github.com/ONLYOFFICE' },
   { name: 'CryptPad', href: 'https://github.com/cryptpad/cryptpad' },
   { name: 'Ente', href: 'https://github.com/ente-io/ente' },
+  { name: 'Signal', href: 'https://github.com/signalapp/libsignal' },
+  { name: 'Proton', href: 'https://github.com/ProtonMail' },
+  { name: 'KeePassXC', href: 'https://github.com/keepassxreboot/keepassxc' },
   { name: 'Excalidraw', href: 'https://github.com/excalidraw/excalidraw' },
 ]
 ---
@@ -73,16 +73,12 @@ const acknowledgements = [
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button href={localePath(locale, '/self-host')} size="lg">{t.home.hero.ctaSelfHost}</Button>
-          <Button href={localePath(locale, '/download')} size="lg" variant="secondary">{t.home.hero.ctaDownload}</Button>
+          <Button href={localePath(locale, '/features')} size="lg" variant="secondary">{t.home.hero.ctaDownload}</Button>
         </div>
       </div>
 
       <div class="mx-auto mt-14 max-w-5xl">
-        <Screenshot
-          src="/screenshots/01-drive.png"
-          alt={t.home.hero.screenshotAlt}
-          loading="eager"
-        />
+        <Screenshot name="k-drive" alt={t.home.hero.screenshotAlt} loading="eager" />
       </div>
     </div>
   </section>
@@ -100,6 +96,31 @@ const acknowledgements = [
     </div>
   </Section>
 
+  <!-- The suite: every app, one account -->
+  <section class="border-y border-border bg-surface">
+    <Section eyebrow={t.home.suite.eyebrow} title={t.home.suite.title} subtitle={t.home.suite.subtitle}>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          APPS.map((app) => (
+            <a
+              href={`${localePath(locale, '/features')}#${app.id}`}
+              class="group flex flex-col rounded-2xl border border-border bg-ink p-5 transition-colors hover:border-ice/50"
+            >
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-ice/10 text-ice">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={APP_ICONS[app.id]} />
+              </span>
+              <span class="mt-4 font-semibold text-fg group-hover:text-ice">{t.apps[app.id].name}</span>
+              <span class="mt-1 text-pretty text-sm leading-relaxed text-muted">{t.apps[app.id].line}</span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="mx-auto mt-12 max-w-5xl">
+        <Screenshot name="k-launcher" alt={t.home.suite.title} />
+      </div>
+    </Section>
+  </section>
+
   <!-- Highlights, alternating -->
   <Section
     eyebrow={t.home.highlights.eyebrow}
@@ -115,7 +136,7 @@ const acknowledgements = [
               <p class="mt-3 text-pretty leading-relaxed text-muted">{h.body}</p>
             </div>
             <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-              <Screenshot src={highlightImgs[i]} alt={h.alt} />
+              <Screenshot name={highlightShots[i]} alt={h.alt} />
             </div>
           </div>
         ))
@@ -155,6 +176,35 @@ const acknowledgements = [
     </Section>
   </section>
 
+  <!-- More from Kutup: Kutup Home and Kutup Inference -->
+  <Section eyebrow={t.home.family.eyebrow} title={t.home.family.title}>
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      <div class="flex flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <p class="inline-flex w-fit items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 text-xs font-medium text-amber">
+          {t.home.family.home.badge}
+        </p>
+        <h3 class="mt-4 text-2xl font-bold text-fg">{t.home.family.home.title}</h3>
+        <p class="mt-3 flex-1 text-pretty leading-relaxed text-muted">{t.home.family.home.body}</p>
+        <Screenshot name="h-ai-chat" alt={t.home.family.home.alt} class="mt-6" />
+        <div class="mt-6">
+          <Button href={localePath(locale, '/home-apps')} variant="secondary">{t.home.family.home.cta}</Button>
+        </div>
+      </div>
+      <div class="flex flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <p class="inline-flex w-fit items-center gap-2 rounded-full border border-ice/40 bg-ice/10 px-3 py-1 text-xs font-medium text-ice">
+          {t.home.family.inference.badge}
+        </p>
+        <h3 class="mt-4 text-2xl font-bold text-fg">{t.home.family.inference.title}</h3>
+        <p class="mt-3 flex-1 text-pretty leading-relaxed text-muted">{t.home.family.inference.body}</p>
+        <Screenshot name="i-site" alt={t.home.family.inference.alt} class="mt-6" />
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={LINKS.inference} variant="secondary" external>{t.home.family.inference.cta}</Button>
+          <Button href={LINKS.huggingFace} variant="ghost" external>{t.home.family.inference.models}</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
   <!-- Tech stack + open-source acknowledgements -->
   <Section eyebrow={t.home.stack.eyebrow} title={t.home.stack.title}>
     <div class="mt-10 flex flex-wrap justify-center gap-3">
@@ -166,20 +216,13 @@ const acknowledgements = [
         ))
       }
     </div>
-    <p class="mt-10 text-center text-sm text-muted">
-      {t.home.ack.lead}
+    <p class="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-muted">
+      <span>{t.home.ack.lead}</span>
       {
         acknowledgements.map((a, i) => (
           <>
-            <a
-              href={a.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-fg transition-colors hover:text-ice"
-            >
-              {a.name}
-            </a>
-            {i < acknowledgements.length - 1 && <span class="mx-1">·</span>}
+            <a href={a.href} target="_blank" rel="noopener noreferrer" class="text-fg transition-colors hover:text-ice">{a.name}</a>
+            {i < acknowledgements.length - 1 && <span aria-hidden="true">·</span>}
           </>
         ))
       }

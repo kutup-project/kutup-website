@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro'
 import Section from '../../components/Section.astro'
 import CodeBlock from '../../components/CodeBlock.astro'
-import OsDownload from '../../components/islands/OsDownload.tsx'
+import Screenshot from '../../components/Screenshot.astro'
 import { LINKS } from '../../consts'
 import {
   fill,
@@ -37,39 +37,40 @@ const t = getDict(locale)
   </section>
 
   <Section class="!pt-12">
-    <div class="mx-auto max-w-3xl">
-      <OsDownload client:load releasesUrl={LINKS.releases} t={t.download.desktop} />
-    </div>
-  </Section>
-
-  <Section class="!pt-0">
-    <div class="grid gap-6 lg:grid-cols-2">
-      <!-- Mobile -->
-      <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-        <p class="text-sm font-semibold uppercase tracking-widest text-ice">{t.download.mobile.eyebrow}</p>
-        <h3 class="mt-2 text-2xl font-bold text-fg">{t.download.mobile.title}</h3>
-        <p class="mt-2 text-sm text-muted">{t.download.mobile.body}</p>
-        <a
-          href={`${LINKS.docs}/guides/mobile/`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-5 inline-flex items-center justify-center rounded-lg border border-border bg-surface-2 px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-ice/60 hover:text-ice"
-        >
-          {t.download.mobile.cta}
-        </a>
+    <div class="grid gap-6 lg:grid-cols-3">
+      <!-- Web: available now -->
+      <div class="rounded-2xl border border-ice/50 bg-surface p-6 sm:p-8 lg:col-span-3">
+        <div class="grid items-center gap-8 lg:grid-cols-2">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold uppercase tracking-widest text-ice">{t.download.web.eyebrow}</p>
+            <h2 class="mt-2 text-3xl font-bold text-fg">{t.download.web.title}</h2>
+            <p class="mt-3 text-pretty text-muted">{t.download.web.body}</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={localePath(locale, '/self-host')} class="inline-flex items-center justify-center rounded-lg bg-ice px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-pale">{t.download.web.cta}</a>
+              <a href={localePath(locale, '/instances')} class="inline-flex items-center justify-center rounded-lg border border-border bg-surface-2 px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-ice/60 hover:text-ice">{t.download.web.instances}</a>
+            </div>
+          </div>
+          <Screenshot name="k-launcher" alt={t.download.web.title} />
+        </div>
       </div>
 
-      <!-- Web -->
+      <!-- Phones: planned -->
+      <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-2">
+        <p class="text-sm font-semibold uppercase tracking-widest text-amber">{t.download.mobile.eyebrow}</p>
+        <h3 class="mt-2 text-2xl font-bold text-fg">{t.download.mobile.title}</h3>
+        <p class="mt-2 text-sm text-muted">{t.download.mobile.body}</p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {t.download.mobile.apps.map((app) => (
+            <li class="rounded-full border border-border bg-surface-2 px-3 py-1 text-sm text-muted">{app}</li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Desktop: later -->
       <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-        <p class="text-sm font-semibold uppercase tracking-widest text-ice">{t.download.web.eyebrow}</p>
-        <h3 class="mt-2 text-2xl font-bold text-fg">{t.download.web.title}</h3>
-        <p class="mt-2 text-sm text-muted">{t.download.web.body}</p>
-        <a
-          href={localePath(locale, '/self-host')}
-          class="mt-5 inline-flex items-center justify-center rounded-lg border border-border bg-surface-2 px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-ice/60 hover:text-ice"
-        >
-          {t.download.web.cta}
-        </a>
+        <p class="text-sm font-semibold uppercase tracking-widest text-muted">{t.download.desktop.eyebrow}</p>
+        <h3 class="mt-2 text-2xl font-bold text-fg">{t.download.desktop.title}</h3>
+        <p class="mt-2 text-sm text-muted">{t.download.desktop.body}</p>
       </div>
     </div>
   </Section>
@@ -83,16 +84,19 @@ const t = getDict(locale)
     >
       <div class="mx-auto mt-10 max-w-3xl space-y-6">
         <div>
+          <h3 class="mb-3 text-lg font-semibold text-fg">{t.download.cli.linux}</h3>
+          <CodeBlock lang="sh" copyLabel={t.copy.label} copiedLabel={t.copy.copied}
+            code={`curl -fsSL https://raw.githubusercontent.com/kutup-project/kutup/master/scripts/install-cli.sh | sh`} />
+        </div>
+        <div>
+          <h3 class="mb-3 text-lg font-semibold text-fg">{t.download.cli.windows}</h3>
+          <CodeBlock lang="powershell" copyLabel={t.copy.label} copiedLabel={t.copy.copied}
+            code={`irm https://raw.githubusercontent.com/kutup-project/kutup/master/scripts/install-cli.ps1 | iex`} />
+        </div>
+        <div>
           <h3 class="mb-3 text-lg font-semibold text-fg">{t.download.cli.fromSource}</h3>
-          <CodeBlock
-            lang="sh"
-            copyLabel={t.copy.label}
-            copiedLabel={t.copy.copied}
-            code={`git clone https://github.com/kutupbt/kutup.git
-cd kutup
-cargo build --release -p kutup-cli
-install -m755 target/release/kutup ~/.local/bin/kutup`}
-          />
+          <CodeBlock lang="sh" copyLabel={t.copy.label} copiedLabel={t.copy.copied}
+            code={`cargo install --git https://github.com/kutup-project/kutup --locked kutup-cli`} />
         </div>
         <p
           class="rich text-sm text-muted"

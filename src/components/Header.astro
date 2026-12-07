@@ -15,7 +15,8 @@ const t = getDict(locale)
 
 const items = [
   { label: t.nav.features, href: localePath(locale, '/features'), external: false },
-  { label: t.nav.download, href: localePath(locale, '/download'), external: false },
+  { label: t.nav.homeApps, href: localePath(locale, '/home-apps'), external: false },
+  { label: t.nav.inference, href: LINKS.inference, external: true },
   { label: t.nav.selfHost, href: localePath(locale, '/self-host'), external: false },
   { label: t.nav.instances, href: localePath(locale, '/instances'), external: false },
   { label: t.nav.docs, href: LINKS.docs, external: true },

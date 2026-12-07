@@ -1,6 +1,6 @@
 # kutup-website
 
-Marketing website for [Kutup](https://github.com/kutupbt/kutup) — an
+Marketing website for [Kutup](https://github.com/kutup-project/kutup) — an
 end-to-end encrypted, self-hosted Drive and federated Chat platform with
 real-time collaboration.
 

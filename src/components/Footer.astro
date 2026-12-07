@@ -23,6 +23,14 @@ const columns = [
     ],
   },
   {
+    title: t.footer.family,
+    links: [
+      { label: t.nav.homeApps, href: localePath(locale, '/home-apps') },
+      { label: 'Kutup Inference', href: LINKS.inference, external: true },
+      { label: 'Hugging Face', href: LINKS.huggingFace, external: true },
+    ],
+  },
+  {
     title: t.footer.resources,
     links: [
       { label: t.footer.documentation, href: LINKS.docs, external: true },

@@ -5,6 +5,7 @@ import Screenshot from '../../components/Screenshot.astro'
 import CodeBlock from '../../components/CodeBlock.astro'
 import Button from '../../components/Button.astro'
 import { LINKS } from '../../consts'
+import { APP_ICONS } from '../../data/apps'
 import {
   getStaticLocalePaths,
   localeFromParam,
@@ -19,16 +20,23 @@ export function getStaticPaths() {
 const locale = localeFromParam(Astro.params.locale)
 const t = getDict(locale)
 
-// Anchors and screenshots zip with the translated sections by index.
-const sectionMeta = [
-  { id: 'drive', img: '/screenshots/01-drive.png' },
-  { id: 'notes', img: '/screenshots/02-notes-editor.png' },
-  { id: 'office', img: '/screenshots/03-xlsx.png' },
-  { id: 'whiteboards', img: '/screenshots/04-whiteboard.png' },
-  { id: 'versions', img: '/screenshots/05-version-history.png' },
-  { id: 'keys', img: '/screenshots/06-settings.png' },
-  { id: 'chat', img: '/screenshots/07-chat.png' },
-]
+// Screenshots per section id (none: the section shows its icon instead).
+const shots: Record<string, string | undefined> = {
+  drive: 'k-drive',
+  office: 'k-sheet',
+  chat: 'k-chat',
+  mail: 'k-mail',
+  calendar: 'k-calendar',
+  contacts: 'k-contacts',
+  photos: 'k-photos-map',
+  pass: 'k-pass',
+  account: 'k-launcher',
+}
+// More shots of the same app, shown small under the main one.
+const extra: Record<string, string[]> = {
+  office: ['k-doc', 'k-note', 'k-whiteboard'],
+  photos: ['k-photos'],
+}
 ---
 
 <Base locale={locale} title={t.features.meta.title} description={t.features.meta.description}>
@@ -46,22 +54,43 @@ const sectionMeta = [
 
   {
     t.features.sections.map((s, i) => (
-      <Section id={sectionMeta[i].id} class={i % 2 === 1 ? 'border-y border-border bg-surface' : ''}>
+      <Section id={s.id} class={i % 2 === 1 ? 'border-y border-border bg-surface' : ''}>
         <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
+          <div class={`min-w-0 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
             <p class="text-sm font-semibold uppercase tracking-widest text-ice">{s.eyebrow}</p>
             <h2 class="mt-2 text-3xl font-bold tracking-tight text-fg">{s.title}</h2>
             <ul class="mt-5 space-y-3">
               {s.points.map((p) => (
                 <li class="flex gap-3 text-pretty text-muted">
-                  <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-ice" />
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ice" />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
+            <div class="mt-6 rounded-xl border border-border bg-ink/60 p-4">
+              <p class="text-xs font-semibold uppercase tracking-widest text-muted">{t.features.serverSees}</p>
+              <p class="mt-1 text-pretty text-sm text-fg">{s.sees}</p>
+            </div>
           </div>
-          <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-            <Screenshot src={sectionMeta[i].img} alt={s.alt} />
+          <div class={`min-w-0 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+            {shots[s.id] ? (
+              <>
+                <Screenshot name={shots[s.id]!} alt={s.alt} />
+                {extra[s.id] && (
+                  <div class={`mt-4 grid gap-4 ${extra[s.id].length > 1 ? 'grid-cols-3' : 'grid-cols-1'}`}>
+                    {extra[s.id].map((name) => (
+                      <Screenshot name={name} alt={s.alt} />
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div class="flex aspect-[16/10] items-center justify-center rounded-xl border border-border bg-glacier">
+                <span class="inline-flex h-24 w-24 items-center justify-center rounded-3xl bg-ice/10 text-ice">
+                  <svg class="h-12 w-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={APP_ICONS[s.id as keyof typeof APP_ICONS]} />
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </Section>
@@ -89,32 +118,27 @@ const sectionMeta = [
       subtitle={t.features.cli.subtitle}
     >
       <div class="mx-auto mt-10 grid max-w-4xl gap-6 lg:grid-cols-2">
-        <div>
+        <div class="min-w-0">
           <h3 class="text-lg font-semibold text-fg">{t.features.cli.install}</h3>
           <div class="mt-3">
             <CodeBlock
               lang="sh"
               copyLabel={t.copy.label}
               copiedLabel={t.copy.copied}
-code={`git clone https://github.com/kutupbt/kutup.git
-cd kutup
-cargo build --release -p kutup-cli
-install -m755 target/release/kutup ~/.local/bin/kutup`}
+code={`curl -fsSL https://raw.githubusercontent.com/kutup-project/kutup/master/scripts/install-cli.sh | sh`}
             />
           </div>
           <p class="mt-4 text-sm text-muted">{t.features.cli.installNote}</p>
         </div>
-        <div>
+        <div class="min-w-0">
           <h3 class="text-lg font-semibold text-fg">{t.features.cli.workflows}</h3>
           <div class="mt-3">
             <CodeBlock
               lang="sh"
               copyLabel={t.copy.label}
               copiedLabel={t.copy.copied}
-              code={`kutup register --server https://your.kutup.host \\
-  --email you@example.com --username you
-kutup login --server https://your.kutup.host \\
-  --email you@example.com
+              code={`kutup register --server https://your.kutup.host --username you
+kutup login --server https://your.kutup.host --username you
 kutup ls
 kutup upload ./big-dataset.tar.gz <folder-id>
 kutup sync ./local-folder <folder-id> --watch
@@ -136,7 +160,7 @@ kutup versions list <file-id>`}
       <h2 class="text-3xl font-bold tracking-tight text-fg">{t.features.cta.title}</h2>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         <Button href={localePath(locale, '/self-host')} size="lg">{t.home.hero.ctaSelfHost}</Button>
-        <Button href={localePath(locale, '/download')} size="lg" variant="secondary">{t.home.hero.ctaDownload}</Button>
+        <Button href={localePath(locale, '/download')} size="lg" variant="secondary">{t.nav.download}</Button>
         <Button href={LINKS.docs} size="lg" variant="ghost" external>{t.features.cta.readDocs}</Button>
       </div>
     </div>
