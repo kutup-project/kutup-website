@@ -19,5 +19,6 @@ export const LINKS = {
   inference: 'https://inference.kutup.dev',
   huggingFace: 'https://huggingface.co/kutup-project',
   koru: 'https://github.com/koru-project/koru',
+  homeRepos: 'https://github.com/kutup-project?q=kutup-home',
   license: 'https://www.gnu.org/licenses/agpl-3.0.en.html',
 } as const

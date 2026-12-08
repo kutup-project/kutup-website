@@ -41,3 +41,13 @@ export const HOME_SHOTS: Record<string, { shot: string | null; width?: number; h
   books: { shot: 'h-books' },
   crawl: { shot: null },
 }
+
+/** The GitHub repository (kutup-project/…) of each released Kutup Home app; null: not released yet. */
+export const HOME_REPOS: Record<string, string | null> = {
+  account: 'kutup-home-account',
+  drive: null,
+  'ai-chat': 'kutup-home-ai-chat',
+  'ai-gateway': 'kutup-home-ai-gateway',
+  books: 'kutup-home-books',
+  crawl: 'kutup-home-crawl',
+}

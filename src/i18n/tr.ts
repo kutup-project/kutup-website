@@ -152,7 +152,7 @@ const tr: Dictionary = {
       eyebrow: 'Kutup’tan daha fazlası',
       title: 'Ev laboratuvarınız ve GPU’larınız için',
       home: {
-        badge: 'Geliştiriliyor',
+        badge: 'İlk sürümler',
         title: 'Kutup Home',
         body: 'Ev sunucusu için sade uygulamalar: düz klasörler için Drive, Kitaplar, Yapay Zekâ Sohbeti ve Yapay Zekâ Geçidi; hepsi tek girişin arkasında. Uçtan uca şifreleme yok, bu yüzden çalıştırması ve yedeklemesi kolay.',
         cta: 'Kutup Home’u tanı',
@@ -410,13 +410,13 @@ const tr: Dictionary = {
     meta: {
       title: 'Kutup Home',
       description:
-        'Kutup Home: ev sunucusu için sade uygulamalar — Drive, Kitaplar, Yapay Zekâ Sohbeti, Yapay Zekâ Geçidi, Hesap ve Crawl — tek girişin arkasında. Geliştiriliyor.',
+        'Kutup Home: ev sunucusu için sade uygulamalar — Drive, Kitaplar, Yapay Zekâ Sohbeti, Yapay Zekâ Geçidi, Hesap ve Crawl — tek girişin arkasında. Tek komutla kurulan ilk sürümler; Drive hâlâ geliştiriliyor.',
     },
     hero: {
       eyebrow: 'Kutup Home',
       title: 'Ev sunucunuz için uygulamalar',
       sub: 'Kutup’un ev sürümleri: bir ev laboratuvarının ihtiyaç duyduğu şeyler için sade, hızlı ve kolay çalışan uygulamalar. Tek girişi ve Kutup’un görünümünü paylaşırlar; uçtan uca şifreleme olmadan, böylece dosyalarınız herhangi bir araçla yedekleyebileceğiniz düz dosyalar olarak kalır.',
-      badge: 'Geliştiriliyor — henüz yayımlanmadı',
+      badge: 'İlk sürümler (0.1) · Drive hâlâ geliştiriliyor',
     },
     compare: {
       title: 'Kutup mu, Kutup Home mu?',
@@ -506,9 +506,16 @@ const tr: Dictionary = {
         ],
       },
     ],
+    install: {
+      source: 'Kaynak kodu, Docker imajı ve belgeler ↗',
+      notYet: 'Geliştiriliyor, henüz yayımlanmadı',
+    },
     status: {
-      title: 'Henüz yayımlanmadı',
-      body: 'Kutup Home etkin olarak geliştiriliyor ve yazarının ev laboratuvarında her gün çalışıyor. Kaynak kodu ve kurulum kılavuzları ilk sürümle gelecek.',
+      title: 'Kurulum',
+      body: 'Her uygulama systemd kullanan Linux’ta tek komutla kurulur: makinenize uygun sürümü (x86-64 ya da ARM64) indirir, SHA-256’sını denetler ve hizmeti kurar. Yükseltmek için yeniden çalıştırın; önce veritabanı yedeklenir. Bir klonda sudo ./install.sh, o commit’i Docker ile derleyip kurar.',
+      docker: 'Her uygulamanın ghcr.io’da amd64 ve arm64 için bir container imajı ve deposunda bir Docker Compose örneği de var.',
+      early: 'Sürüm 0.1: yazarının ev laboratuvarında her gün kullanılıyor, ama yeni ve bağımsız olarak denetlenmedi.',
+      repos: 'Tüm depolar ↗',
     },
   },
 

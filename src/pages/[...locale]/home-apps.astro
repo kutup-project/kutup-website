@@ -3,8 +3,9 @@ import Base from '../../layouts/Base.astro'
 import Section from '../../components/Section.astro'
 import Screenshot from '../../components/Screenshot.astro'
 import Button from '../../components/Button.astro'
+import CodeBlock from '../../components/CodeBlock.astro'
 import { LINKS } from '../../consts'
-import { HOME_SHOTS } from '../../data/apps'
+import { HOME_REPOS, HOME_SHOTS } from '../../data/apps'
 import { fill, getStaticLocalePaths, localeFromParam, localePath } from '../../i18n/config'
 import { getDict } from '../../i18n'
 
@@ -47,6 +48,7 @@ const h = t.homeApps
   {
     h.apps.map((app, i) => {
       const shot = HOME_SHOTS[app.id]
+      const repo = HOME_REPOS[app.id]
       return (
         <Section id={app.id} class={i % 2 === 0 ? 'border-y border-border bg-surface' : ''}>
           <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
@@ -61,6 +63,29 @@ const h = t.homeApps
                   </li>
                 ))}
               </ul>
+              {repo ? (
+                <div class="mt-6 space-y-3">
+                  <CodeBlock
+                    lang="sh"
+                    code={`curl -fsSL https://raw.githubusercontent.com/kutup-project/${repo}/main/install.sh \\
+  | sudo sh`}
+                    copyLabel={t.copy.label}
+                    copiedLabel={t.copy.copied}
+                  />
+                  <a
+                    href={`https://github.com/kutup-project/${repo}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-block text-sm font-medium text-ice hover:underline"
+                  >
+                    {h.install.source}
+                  </a>
+                </div>
+              ) : (
+                <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 text-xs font-medium text-amber">
+                  {h.install.notYet}
+                </p>
+              )}
             </div>
             <div class={`min-w-0 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
               {shot?.shot ? (
@@ -94,10 +119,13 @@ const h = t.homeApps
         </ul>
         <p class="rich mt-4 text-sm text-muted" set:html={fill(h.common.proxy, { koru: LINKS.koru })} />
       </div>
-      <div class="rounded-2xl border border-amber/40 bg-surface p-6">
+      <div class="rounded-2xl border border-ice/40 bg-surface p-6">
         <h3 class="text-lg font-semibold text-fg">{h.status.title}</h3>
         <p class="mt-4 text-pretty text-sm text-muted">{h.status.body}</p>
+        <p class="mt-3 text-pretty text-sm text-muted">{h.status.docker}</p>
+        <p class="mt-3 text-pretty text-sm text-muted">{h.status.early}</p>
         <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={LINKS.homeRepos} variant="secondary" external>{h.status.repos}</Button>
           <Button href={LINKS.inference} variant="secondary" external>{t.home.family.inference.cta}</Button>
         </div>
       </div>

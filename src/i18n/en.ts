@@ -156,7 +156,7 @@ const en = {
       eyebrow: 'More from Kutup',
       title: 'For your home lab and your GPUs',
       home: {
-        badge: 'Under development',
+        badge: 'Early releases',
         title: 'Kutup Home',
         body: 'Simple self-hosted apps for a home server: Drive for plain folders, Books, AI Chat and an AI Gateway, all behind one sign-in. No end-to-end encryption, so they are easy to run and to back up.',
         cta: 'Meet Kutup Home',
@@ -418,13 +418,13 @@ const en = {
     meta: {
       title: 'Kutup Home',
       description:
-        'Kutup Home: simple self-hosted apps for a home server — Drive, Books, AI Chat, AI Gateway, Account and Crawl — behind one sign-in. Under development.',
+        'Kutup Home: simple self-hosted apps for a home server — Drive, Books, AI Chat, AI Gateway, Account and Crawl — behind one sign-in. Early releases you install with one command; Drive is still in development.',
     },
     hero: {
       eyebrow: 'Kutup Home',
       title: 'Apps for your home server',
       sub: 'The home editions of Kutup: plain, fast, easy-to-run apps for the things a home lab needs. They share one sign-in and the same look as Kutup, without end-to-end encryption, so your files stay plain files you can back up with anything.',
-      badge: 'Under development — not released yet',
+      badge: 'Early releases (0.1) · Drive still in development',
     },
     compare: {
       title: 'Kutup or Kutup Home?',
@@ -515,9 +515,16 @@ const en = {
         ],
       },
     ],
+    install: {
+      source: 'Source, Docker image and docs ↗',
+      notYet: 'In development, not released yet',
+    },
     status: {
-      title: 'Not released yet',
-      body: 'Kutup Home is in active development and runs every day on its author’s home lab. Sources and install guides come with the first release.',
+      title: 'Install',
+      body: 'Each app installs with one command on Linux with systemd: it downloads the release for your machine (x86-64 or ARM64), checks its SHA-256 and sets up the service. Run it again to upgrade; the database is backed up first. In a clone, sudo ./install.sh builds that commit with Docker instead.',
+      docker: 'Every app also has a container image for amd64 and arm64 on ghcr.io, and a Docker Compose example in its repository.',
+      early: 'Version 0.1: used every day on its author’s home lab, but young and not audited.',
+      repos: 'All repositories ↗',
     },
   },
 
